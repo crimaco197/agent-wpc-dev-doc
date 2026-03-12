@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Cases — Agent WPC</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    /* ── USE CASE FEATURE CARD ── */
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .uc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .uc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .uc-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+    .uc-card:hover::before { opacity: 1; }
+
+    .uc-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+    .uc-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .uc-card p  { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.7; }
+
+    .uc-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .uc-list li {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .uc-list li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-size: 0.75rem;
+      top: 1px;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th, .compare-table td {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .compare-table th {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { color: var(--text); font-weight: 500; }
+    .compare-table td:nth-child(2) { color: var(--text-muted); }
+    .compare-table td:nth-child(3) { color: var(--green); font-weight: 600; }
+
+    .check { color: var(--green); }
+    .cross { color: var(--red, #f87171); }
+
+    /* ── QUOTE BLOCK ── */
+    .quote {
+      border-left: 3px solid var(--purple);
+      padding: 1rem 1.4rem;
+      background: var(--surface);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    /* ── AUTOMATION FLOW ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 120px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      position: relative;
+      border-right: 1px solid var(--border);
+    }
+    .flow-step:last-child { border-right: none; }
+    .flow-step-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .flow-step-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .flow-step-sub { font-size: 0.72rem; color: #4b6080; margin-top: 0.2rem; }
+
+    @media (max-width: 640px) {
+      .flow { flex-direction: column; }
+      .flow-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .flow-step:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-dot"></div>
+    Agent WPC
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="use-cases.html">Use Cases</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="use-cases.html">Use Cases</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="badge reveal">AI &amp; Automation</div>
+  <h1 class="reveal reveal-delay-1">What you can build<br /><span>with AI agents</span></h1>
+  <p class="reveal reveal-delay-2">Agent WPC demonstrates how multi-agent AI pipelines can replace entire coordination layers — not just assist individuals. Here's how the same pattern applies across industries.</p>
+</div>
+
+<hr class="divider" />
+
+<!-- AUTOMATION FLOW -->
+<section class="section">
+  <div class="section-label reveal">End-to-end flow</div>
+  <h2 class="section-title reveal">From input to output, autonomously</h2>
+  <p class="section-desc reveal">One trigger. Four agents. Zero manual steps between them.</p>
+
+  <div class="flow reveal">
+    <div class="flow-step">
+      <div class="flow-step-icon">📥</div>
+      <div class="flow-step-label">Input</div>
+      <div class="flow-step-sub">Linear issue</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-icon">📋</div>
+      <div class="flow-step-label">Spec</div>
+      <div class="flow-step-sub">Implementation Brief</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-icon">⚙️</div>
+      <div class="flow-step-label">Code</div>
+      <div class="flow-step-sub">Committed to repo</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-icon">📝</div>
+      <div class="flow-step-label">Docs</div>
+      <div class="flow-step-sub">Changelog + feature doc</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-icon">✅</div>
+      <div class="flow-step-label">Approved</div>
+      <div class="flow-step-sub">Criterion-by-criterion</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- USE CASE CARDS -->
+<section class="section">
+  <div class="section-label reveal">Applications</div>
+  <h2 class="section-title reveal">Where multi-agent AI delivers value</h2>
+  <p class="section-desc reveal">The same pipeline architecture applies far beyond WordPress plugins.</p>
+
+  <div class="uc-grid">
+
+    <div class="uc-card reveal">
+      <span class="uc-icon">🛒</span>
+      <h3>E-commerce automation</h3>
+      <p>Agents monitor product catalogues, detect pricing anomalies, generate optimised descriptions, and keep documentation in sync — all without a human in the loop.</p>
+      <ul class="uc-list">
+        <li>Auto-generate SEO product copy from specs</li>
+        <li>Sync changelog to storefront release notes</li>
+        <li>Review code changes against WooCommerce standards</li>
+        <li>Flag breaking API changes before deploy</li>
+      </ul>
+    </div>
+
+    <div class="uc-card reveal reveal-delay-1">
+      <span class="uc-icon">🏗️</span>
+      <h3>Software development pipelines</h3>
+      <p>Replace the spec-to-PR cycle with an agent team that writes the brief, implements, tests, and documents in a single automated run triggered by a ticket.</p>
+      <ul class="uc-list">
+        <li>Issue → spec → code → docs in one pass</li>
+        <li>Self-review against acceptance criteria before merge</li>
+        <li>Auto-generated PR descriptions from implementation summaries</li>
+        <li>Changelog entries written at commit time</li>
+      </ul>
+    </div>
+
+    <div class="uc-card reveal reveal-delay-2">
+      <span class="uc-icon">📊</span>
+      <h3>Data pipeline monitoring</h3>
+      <p>Agents watch data quality metrics, write incident reports, file tickets with structured descriptions, and update runbooks — eliminating on-call toil.</p>
+      <ul class="uc-list">
+        <li>Anomaly detection → structured incident brief</li>
+        <li>Auto-generate postmortems from log data</li>
+        <li>Update runbooks after each resolved incident</li>
+        <li>Prioritise alerts using MoSCoW impact scoring</li>
+      </ul>
+    </div>
+
+    <div class="uc-card reveal">
+      <span class="uc-icon">🧾</span>
+      <h3>Compliance &amp; audit documentation</h3>
+      <p>A Documentation agent tracks every code change, maps it to compliance requirements, and generates audit-ready reports — replacing weeks of manual evidence collection.</p>
+      <ul class="uc-list">
+        <li>Map commits to SOC 2 / GDPR controls automatically</li>
+        <li>Generate evidence packages for auditors</li>
+        <li>Alert on changes that touch regulated code paths</li>
+        <li>Keep policy docs in sync with implementation</li>
+      </ul>
+    </div>
+
+    <div class="uc-card reveal reveal-delay-1">
+      <span class="uc-icon">🤖</span>
+      <h3>AI product development</h3>
+      <p>Use Agent WPC to build AI features faster — the pipeline writes prompt specs, implements tool integrations, and documents model behaviour for non-technical stakeholders.</p>
+      <ul class="uc-list">
+        <li>Translate product requirements into prompt specs</li>
+        <li>Implement and test Claude tool use integrations</li>
+        <li>Document model outputs for product teams</li>
+        <li>Review AI feature PRs against safety criteria</li>
+      </ul>
+    </div>
+
+    <div class="uc-card reveal reveal-delay-2">
+      <span class="uc-icon">📚</span>
+      <h3>Knowledge base maintenance</h3>
+      <p>Agents detect when docs drift from the code, surface stale articles, rewrite them from the current implementation, and flag content that needs human review.</p>
+      <ul class="uc-list">
+        <li>Diff code vs. docs on every merge</li>
+        <li>Auto-rewrite stale help articles</li>
+        <li>Generate release notes for end users</li>
+        <li>Identify undocumented public API surface</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- BEFORE / AFTER COMPARISON -->
+<section class="section">
+  <div class="section-label reveal">Impact</div>
+  <h2 class="section-title reveal">Before &amp; after automation</h2>
+  <p class="section-desc reveal">How the pipeline changes the economics of shipping a feature.</p>
+
+  <div class="compare-wrap reveal">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Without agents</th>
+          <th>With Agent WPC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Spec writing</td>
+          <td>30–60 min (PM)</td>
+          <td>~2 min (automated)</td>
+        </tr>
+        <tr>
+          <td>Acceptance criteria</td>
+          <td>Often missing or vague</td>
+          <td>Structured, criterion-by-criterion</td>
+        </tr>
+        <tr>
+          <td>Implementation</td>
+          <td>Developer context-switches to read ticket</td>
+          <td>Agent implements directly from brief</td>
+        </tr>
+        <tr>
+          <td>Documentation</td>
+          <td>Written days later (or never)</td>
+          <td>Generated at commit time</td>
+        </tr>
+        <tr>
+          <td>Review</td>
+          <td>Informal, subjective</td>
+          <td>Pass/fail per acceptance criterion</td>
+        </tr>
+        <tr>
+          <td>Changelog</td>
+          <td>Manually compiled pre-release</td>
+          <td>Maintained continuously</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- QUOTE -->
+<section class="section">
+  <div class="quote reveal">
+    "The right level of AI automation isn't 'AI replaces the engineer'. It's 'AI handles the coordination overhead so the engineer only touches the problems that genuinely need them'."
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align: center; padding-top: 1rem;">
+  <h2 class="section-title reveal">Want to apply this to your workflow?</h2>
+  <p class="section-desc reveal" style="margin: 0 auto 2rem;">Tell us what you're building and we'll sketch out how a multi-agent pipeline could fit.</p>
+  <div class="cta-group reveal">
+    <a href="contact.html" class="btn btn-primary">Get in touch</a>
+    <a href="about.html" class="btn btn-outline">Learn about the project</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">Agent WPC — Multi-agent AI development workspace</div>
+    <div class="footer-links">
+      <a href="use-cases.html">Use Cases</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="docs/architecture.md">Docs</a>
+      <a href="CHANGELOG.md">Changelog</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Agent WPC</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ── SIDEBAR ── */
+    .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+
+    .info-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .info-block:hover { border-color: var(--accent); }
+
+    .info-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .info-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    /* ── RESPONSE TIME BADGE ── */
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--green);
+      background: rgba(62,207,142,0.08);
+      border: 1px solid rgba(62,207,142,0.2);
+      border-radius: 99px;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .response-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 4px var(--green); }
+      50% { box-shadow: 0 0 12px var(--green); }
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .form-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.6rem;
+    }
+
+    select option { background: var(--surface); }
+
+    .submit-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+
+    /* ── FAQ ── */
+    .faq { display: flex; flex-direction: column; gap: 0; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 1rem 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-q:hover { color: var(--accent); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: transform 0.3s;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-dot"></div>
+    Agent WPC
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="use-cases.html">Use Cases</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="use-cases.html">Use Cases</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="badge reveal">Get in touch</div>
+  <h1 class="reveal reveal-delay-1">Let's talk<br /><span>automation</span></h1>
+  <p class="reveal reveal-delay-2">Whether you want to adapt the Agent WPC pipeline for your team, ask a technical question, or explore a collaboration — we'd like to hear from you.</p>
+</div>
+
+<hr class="divider" />
+
+<!-- CONTACT LAYOUT -->
+<section class="section">
+  <div class="contact-layout">
+
+    <!-- SIDEBAR -->
+    <div class="contact-info reveal">
+      <div class="response-badge">
+        <div class="response-dot"></div>
+        Typically responds within 24 hours
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Best for</div>
+        <div class="info-value">Technical questions, integration enquiries, collaboration proposals, and feedback on the pipeline.</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Project</div>
+        <div class="info-value">Agent WPC — Multi-agent AI development workspace built on Claude Code sub-agents.</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Repository</div>
+        <div class="info-value">Available on GitHub. Contributions and issues welcome.</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Response language</div>
+        <div class="info-value">English · French · Spanish</div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="reveal reveal-delay-1">
+      <div class="form-card">
+        <h3>Send a message</h3>
+
+        <div id="form-success" class="form-success">
+          ✓ Message sent — we'll be in touch soon.
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="">Select a topic…</option>
+              <option value="technical">Technical question</option>
+              <option value="integration">Integration / setup</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="feedback">Feedback</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="What's on your mind?"></textarea>
+            <span class="field-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Send message</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-label reveal">FAQ</div>
+  <h2 class="section-title reveal">Common questions</h2>
+
+  <div class="faq reveal">
+
+    <div class="faq-item">
+      <button class="faq-q">
+        Can I use Agent WPC outside of WordPress?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Yes. The WordPress-specific rules live in the Developer agent's CLAUDE.md and can be swapped for any technology. The pipeline itself — Product Owner → Developer → Documentation → Review — is framework-agnostic.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        Does it work with issue trackers other than Linear?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        The Product Owner agent is designed to read Linear issues, but it can be adapted to read from GitHub Issues, Jira, or any structured input. The key requirement is a clear problem statement and context — the format of the source doesn't matter much.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        How much human oversight is required?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        The pipeline is designed to surface ambiguity rather than resolve it silently. The Product Owner flags risks in the brief, the Developer reports caveats in the summary, and the Review step produces explicit pass/fail results. Humans can intervene at any handoff point.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        What Claude model does it use?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        The workspace is tested against Claude Sonnet 4.6 and Claude Opus 4.6. Sonnet is the default for cost efficiency; Opus is used when the implementation brief requires deep reasoning over complex acceptance criteria.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">
+        Can I contribute to the project?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Absolutely. The repository is open and follows the standard feature/fix/improvement/compatibility commit convention. Open an issue before starting large changes so we can align on scope first.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">Agent WPC — Multi-agent AI development workspace</div>
+    <div class="footer-links">
+      <a href="use-cases.html">Use Cases</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="docs/architecture.md">Docs</a>
+      <a href="CHANGELOG.md">Changelog</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

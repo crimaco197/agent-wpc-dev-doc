@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Agent WPC</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .mission-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .principle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .principle:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .principle-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .principle h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .principle p  { font-size: 0.85rem; color: var(--text-muted); }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .tech-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tech-pill:hover { border-color: var(--accent); color: var(--text); }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item { display: flex; gap: 1.2rem; padding: 0.8rem 0; position: relative; }
+    .tl-dot {
+      flex-shrink: 0;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      margin-top: 4px;
+      position: relative; z-index: 1;
+    }
+    .tl-body h4 { font-size: 0.9rem; font-weight: 700; }
+    .tl-body p  { font-size: 0.85rem; color: var(--text-muted); }
+    .tl-date { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-dot"></div>
+    Agent WPC
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="use-cases.html">Use Cases</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="use-cases.html">Use Cases</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="badge reveal">About the project</div>
+  <h1 class="reveal reveal-delay-1">Built to eliminate<br /><span>repetitive dev work</span></h1>
+  <p class="reveal reveal-delay-2">Agent WPC was created to answer one question: what if every step of shipping a feature — from writing the spec to documenting the result — could be handled by AI?</p>
+</div>
+
+<hr class="divider" />
+
+<!-- MISSION -->
+<section class="section">
+  <div class="section-label reveal">Mission</div>
+  <h2 class="section-title reveal">Why this exists</h2>
+  <div class="mission-block reveal reveal-delay-1">
+    Software teams spend a disproportionate amount of time on coordination overhead — translating issues into tasks, writing documentation after the fact, reviewing PRs against unstated criteria. Agent WPC collapses these steps into a deterministic multi-agent pipeline so engineers can focus entirely on the problems that actually require human judgment.
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PRINCIPLES -->
+<section class="section">
+  <div class="section-label reveal">Principles</div>
+  <h2 class="section-title reveal">How we think about AI agents</h2>
+  <p class="section-desc reveal">Five rules that keep the system honest.</p>
+
+  <div class="principle-grid">
+    <div class="principle reveal">
+      <div class="principle-num">01</div>
+      <h3>Single responsibility</h3>
+      <p>Each agent owns exactly one phase of the pipeline. No agent does another's job, ever.</p>
+    </div>
+    <div class="principle reveal reveal-delay-1">
+      <div class="principle-num">02</div>
+      <h3>Smallest safe change</h3>
+      <p>The Developer agent implements the minimum code needed to satisfy the acceptance criteria — nothing more.</p>
+    </div>
+    <div class="principle reveal reveal-delay-2">
+      <div class="principle-num">03</div>
+      <h3>Document reality</h3>
+      <p>The Documentation agent writes only what was actually built. No invented features, no speculative notes.</p>
+    </div>
+    <div class="principle reveal">
+      <div class="principle-num">04</div>
+      <h3>Explicit feedback loops</h3>
+      <p>Approval and rejection are criterion-by-criterion. Vague sign-offs are not allowed.</p>
+    </div>
+    <div class="principle reveal reveal-delay-1">
+      <div class="principle-num">05</div>
+      <h3>Deterministic structure</h3>
+      <p>Every output follows a defined schema. No free-form prose where structured data is expected.</p>
+    </div>
+    <div class="principle reveal reveal-delay-2">
+      <div class="principle-num">06</div>
+      <h3>Human-authorised only</h3>
+      <p>Agents act within a defined scope. Any ambiguity surfaces to the human before action is taken.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TECH STACK -->
+<section class="section">
+  <div class="section-label reveal">Technology</div>
+  <h2 class="section-title reveal">Built on</h2>
+  <p class="section-desc reveal">Agent WPC runs entirely on Claude Code sub-agents with no external orchestration layer.</p>
+
+  <div class="tech-stack reveal">
+    <span class="tech-pill">Claude Code</span>
+    <span class="tech-pill">Claude Sonnet</span>
+    <span class="tech-pill">Anthropic API</span>
+    <span class="tech-pill">Linear</span>
+    <span class="tech-pill">WordPress</span>
+    <span class="tech-pill">WooCommerce</span>
+    <span class="tech-pill">PHP</span>
+    <span class="tech-pill">Git</span>
+    <span class="tech-pill">Markdown</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TIMELINE -->
+<section class="section">
+  <div class="section-label reveal">History</div>
+  <h2 class="section-title reveal">How it evolved</h2>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-date">Phase 1</div>
+        <h4>Manual pipeline</h4>
+        <p>Product Owner, Developer, and Documentation roles were filled by humans working sequentially in a shared repo.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-date">Phase 2</div>
+        <h4>Assisted writing</h4>
+        <p>Claude was introduced to help write Implementation Briefs and Changelog entries, reducing coordination time by ~60%.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-date">Phase 3</div>
+        <h4>Full agent pipeline</h4>
+        <p>Each role became a Claude Code sub-agent with its own CLAUDE.md. The pipeline runs end-to-end with a single Linear issue as input.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot" style="border-color: var(--green);"></div>
+      <div class="tl-body">
+        <div class="tl-date" style="color: var(--green);">Now</div>
+        <h4>Continuous refinement</h4>
+        <p>Agent personas are continuously improved based on acceptance rate, rejected implementations, and documentation quality scores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">Agent WPC — Multi-agent AI development workspace</div>
+    <div class="footer-links">
+      <a href="use-cases.html">Use Cases</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="docs/architecture.md">Docs</a>
+      <a href="CHANGELOG.md">Changelog</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
